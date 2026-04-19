@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceApp.Api", "InvoiceApp.Api\InvoiceApp.Api.csproj", "{EEE77CBB-284A-4306-A70B-FD6E206AA122}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceApp.Application", "InvoiceApp.Application\InvoiceApp.Application.csproj", "{90AB4B45-5957-400F-828E-7D2BD1FF80F0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InvoiceApp.Domain", "InvoiceApp.Domain\InvoiceApp.Domain.csproj", "{0362A1C3-5623-4C8D-97D0-F446CAEF324C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EEE77CBB-284A-4306-A70B-FD6E206AA122}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EEE77CBB-284A-4306-A70B-FD6E206AA122}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EEE77CBB-284A-4306-A70B-FD6E206AA122}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EEE77CBB-284A-4306-A70B-FD6E206AA122}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90AB4B45-5957-400F-828E-7D2BD1FF80F0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90AB4B45-5957-400F-828E-7D2BD1FF80F0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90AB4B45-5957-400F-828E-7D2BD1FF80F0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90AB4B45-5957-400F-828E-7D2BD1FF80F0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0362A1C3-5623-4C8D-97D0-F446CAEF324C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0362A1C3-5623-4C8D-97D0-F446CAEF324C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0362A1C3-5623-4C8D-97D0-F446CAEF324C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0362A1C3-5623-4C8D-97D0-F446CAEF324C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
