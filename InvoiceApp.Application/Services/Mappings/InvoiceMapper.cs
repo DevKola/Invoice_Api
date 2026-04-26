@@ -19,6 +19,13 @@ public class InvoiceMapper
         
         return invoice;
     } 
+
+    public static List<InvoiceItem> MapToInvoiceItems(ICollection<InvoiceItemCreateDto>? items, Guid invoiceId)
+    {
+        return items?
+            .Select(item => MapToInvoiceItem(item, invoiceId))
+            .ToList() ?? new List<InvoiceItem>();
+    }
     
     public static Invoice MapToInvoice<T>(T request) where T: IInvoiceRequest
     {
@@ -26,9 +33,7 @@ public class InvoiceMapper
         var createdAt = DateTime.UtcNow;
         var invoiceCode = GenerateInvoiceCode.GetCode();
 
-        var items = request.InvoiceItems?
-            .Select(item => MapToInvoiceItem(item, invoiceId))
-            .ToList() ?? new List<InvoiceItem>();
+        var items = MapToInvoiceItems(request.InvoiceItems, invoiceId);
 
         return new Invoice
         {
@@ -129,10 +134,5 @@ public class InvoiceMapper
                 Country = updateRequest.ClientAddress.Country,
             };
 
-        var updatedItems = updateRequest.InvoiceItems?
-            .Select(item => MapToInvoiceItem(item, existingInvoice.Id))
-            .ToList() ?? new List<InvoiceItem>();
-        existingInvoice.InvoiceItems = updatedItems;
-        existingInvoice.Total = updatedItems.Sum(i => i.Total);
     }
 }

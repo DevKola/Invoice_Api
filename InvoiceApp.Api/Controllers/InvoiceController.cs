@@ -149,7 +149,6 @@ public class InvoiceController(ApplicationDbContext db) : ControllerBase
 
 
     [HttpPut("{id:guid}")]
-    [Route("/api/update")]
     [ProducesResponseType(typeof(ApiResponse<InvoiceDto>), 200)]
     [ProducesResponseType(typeof(ApiResponse<object>), 400)]
     [ProducesResponseType(typeof(ApiResponse<object>), 404)]
@@ -164,9 +163,7 @@ public class InvoiceController(ApplicationDbContext db) : ControllerBase
                 return BadRequest(ApiResponse<object>.BadRequest("Invalid request"));
             }
 
-            var invoice = await _db.Invoices
-                .Include(i => i.InvoiceItems)
-                .FirstOrDefaultAsync(i => i.Id == id);
+            var invoice = await _db.Invoices.FirstOrDefaultAsync(i => i.Id == id);
 
             if (invoice == null)
             {
@@ -179,10 +176,33 @@ public class InvoiceController(ApplicationDbContext db) : ControllerBase
             }
 
             InvoiceMapper.ApplyUpdate(invoice, updateRequestDto);
+
+            await _db.Set<InvoiceItem>()
+                .Where(item => item.InvoiceId == invoice.Id)
+                .ExecuteDeleteAsync();
+
+            var updatedItems = InvoiceMapper.MapToInvoiceItems(updateRequestDto.InvoiceItems, invoice.Id);
+            if (updatedItems.Count > 0)
+            {
+                await _db.Set<InvoiceItem>().AddRangeAsync(updatedItems);
+            }
+
+            invoice.Total = updatedItems.Sum(item => item.Total);
             await _db.SaveChangesAsync();
+
+            var updatedInvoice = await _db.Invoices
+                .Include(i => i.InvoiceItems)
+                .FirstAsync(i => i.Id == id);
+
             var response = ApiResponse<InvoiceDto>.Ok("Invoice updated successfully",
-                InvoiceMapper.MapToInvoiceDto(invoice));
+                InvoiceMapper.MapToInvoiceDto(updatedInvoice));
             return Ok(response);
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            var conflictResponse = ApiResponse<object>.Error(StatusCodes.Status409Conflict,
+                "Invoice update conflict. The invoice was changed or deleted by another operation.");
+            return StatusCode(StatusCodes.Status409Conflict, conflictResponse);
         }
         catch (Exception ex)
         {
